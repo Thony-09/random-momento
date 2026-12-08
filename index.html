@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mensaje sorpresa</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--rosa:#e0679c;--rosa2:#f4a9c7;--palo:#fde4ee;--cielo:#cfe6f5;--ciruela:#5a2a45;--papel:#fffaf4}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:'Caveat','Segoe Print',cursive;color:var(--ciruela);background:linear-gradient(170deg,var(--cielo),var(--palo) 55%,#f9cfe0);overflow:hidden;-webkit-tap-highlight-color:transparent}
+.scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 20px env(safe-area-inset-bottom);text-align:center;transition:opacity .8s}
+.scene[hidden]{display:none}
+.out{opacity:0;pointer-events:none}
+h1{font-family:'Pacifico','Brush Script MT',cursive;font-weight:400;font-size:clamp(2.2rem,10vw,3.4rem);line-height:1.2;text-shadow:0 2px 0 #fff}
+.hint{margin-top:22px;font-size:1.7rem;font-weight:600;color:var(--rosa);animation:late 1.6s ease-in-out infinite}
+@keyframes late{50%{transform:scale(1.08);opacity:.7}}
+
+/* cintas */
+.cinta{position:absolute;top:0;width:clamp(34px,9vw,52px);background:repeating-linear-gradient(90deg,var(--rosa) 0 70%,#fff 70% 78%,var(--rosa) 78%);clip-path:polygon(0 0,100% 0,100% 100%,50% 93%,0 100%);transform:translateY(-110%);animation:cae 1.4s cubic-bezier(.2,.8,.2,1) forwards;box-shadow:0 6px 12px rgba(90,42,69,.25)}
+.cinta.b{background:repeating-linear-gradient(90deg,var(--rosa2) 0 70%,#fff 70% 78%,var(--rosa2) 78%)}
+@keyframes cae{to{transform:translateY(0)}}
+#s1.out .cinta{transition:transform 1s ease-in;transform:translateY(-110%);animation:none}
+
+/* sobre */
+.env{position:relative;width:min(82vw,330px);aspect-ratio:3/2;background:linear-gradient(#f9bcd4,#f29bbd);border-radius:6px;box-shadow:0 14px 30px rgba(90,42,69,.3);transition:transform .8s ease,opacity .8s}
+.env::after{content:"";position:absolute;inset:0;background:#fbc9dc;clip-path:polygon(0 100%,50% 42%,100% 100%);border-radius:6px}
+.fl,.fr{position:absolute;top:0;left:0;width:100%;height:57%;background:linear-gradient(#e8709f,#f08db3);transition:transform .8s ease,opacity .8s;z-index:2;filter:drop-shadow(0 3px 3px rgba(90,42,69,.25))}
+.fl{clip-path:polygon(0 0,52% 0,48% 12%,53% 25%,47% 38%,52% 52%,48% 66%,53% 80%,50% 100%);transform-origin:0 0}
+.fr{clip-path:polygon(52% 0,100% 0,50% 100%,53% 80%,48% 66%,52% 52%,47% 38%,53% 25%,48% 12%);transform-origin:100% 0}
+.seal{position:absolute;left:50%;top:calc(57% - 44px);width:88px;height:88px;margin-left:-44px;z-index:5;cursor:pointer;border:0;background:none;padding:0;border-radius:50%;transition:transform .9s cubic-bezier(.5,-.3,.7,.5),opacity .9s;animation:brilla 1.8s ease-in-out infinite}
+.seal img{width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 4px 10px rgba(90,42,69,.4),0 0 0 4px #fff}
+@keyframes brilla{50%{filter:drop-shadow(0 0 12px #fff)}}
+.seal:focus-visible{outline:3px solid var(--ciruela);outline-offset:4px}
+.env.tear .fl{transform:translate(-26px,-16px) rotate(-22deg);opacity:.0;transition-delay:0s}
+.env.tear .fr{transform:translate(26px,-16px) rotate(22deg);opacity:0}
+.env.tear .seal{transform:translateY(190px) rotate(50deg) scale(.6);opacity:0;animation:none}
+.env.gone{transform:translateY(90px) scale(.92);opacity:0}
+.env.tear .fl,.env.tear .fr{transition:transform .9s ease .15s,opacity .5s ease .55s}
+#s2 .hint{margin-top:34px}
+#s2.out{opacity:0}
+
+/* carta */
+#s3{justify-content:flex-start;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 56px) 16px calc(env(safe-area-inset-bottom) + 40px)}
+.papel{position:relative;width:min(100%,520px);margin:auto;background:var(--papel);border-radius:10px;padding:34px 26px 30px;text-align:left;box-shadow:0 14px 34px rgba(90,42,69,.25);background-image:repeating-linear-gradient(transparent 0 33px,#f3dfe7 33px 34px);clip-path:inset(50% 0 50% 0);animation:abre 1.3s .1s ease forwards}
+@keyframes abre{to{clip-path:inset(0)}}
+.papel h2{font-family:'Pacifico',cursive;font-weight:400;font-size:2rem;color:var(--rosa);margin-bottom:12px;text-align:center}
+.papel p{font-size:1.45rem;line-height:34px;font-weight:500;margin-bottom:34px;opacity:0;animation:sale .8s forwards}
+.papel p:nth-of-type(1){animation-delay:1s}.papel p:nth-of-type(2){animation-delay:1.5s}.papel p:nth-of-type(3){animation-delay:2s}
+.verso{font-family:'Pacifico',cursive;font-size:1.05rem;line-height:34px;text-align:center;color:#8b3a62;opacity:0;animation:sale 1s 2.6s forwards;margin-bottom:34px}
+.verso span{display:block}.verso span.e{margin-top:34px}
+.papel p.fin{animation-delay:3.2s}
+.papel p.pd{font-size:1.25rem;line-height:28px;margin:24px 0 0;animation-delay:4.5s;color:#8b3a62}
+.firma{display:flex;align-items:center;justify-content:flex-end;gap:14px;opacity:0;animation:sale 1s 3.8s forwards}
+.firma img{width:76px;height:76px;border-radius:50%;box-shadow:0 3px 8px rgba(90,42,69,.35)}
+.firma b{font-family:'Pacifico',cursive;font-weight:400;font-size:2.2rem;color:var(--rosa)}
+@keyframes sale{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* música */
+.musica{position:fixed;top:calc(env(safe-area-inset-top) + 12px);right:12px;display:flex;gap:8px;z-index:20}
+.musica button{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--rosa);font-size:1.3rem;box-shadow:0 3px 10px rgba(90,42,69,.25);cursor:pointer}
+.musica button:focus-visible{outline:3px solid var(--ciruela)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+
+<div class="musica">
+  <button id="btnCambiar" title="Elegir una canción" aria-label="Elegir una canción">📁</button>
+  <button id="btnMusica" title="Música" aria-label="Activar o pausar la música">🎵</button>
+</div>
+<input type="file" id="archivo" accept="audio/*" hidden>
+<audio id="audio" src="musica.mp3" loop preload="auto"></audio>
+
+<!-- 1 · Mensaje sorpresa con cintas -->
+<main class="scene" id="s1" role="button" tabindex="0" aria-label="Toca para seguir">
+  <div class="cinta" style="left:5%;height:46%;animation-delay:.1s"></div>
+  <div class="cinta b" style="left:17%;height:30%;animation-delay:.35s"></div>
+  <div class="cinta" style="left:calc(50% - 26px);height:12%;animation-delay:.6s"></div>
+  <div class="cinta b" style="right:17%;height:34%;animation-delay:.25s"></div>
+  <div class="cinta" style="right:5%;height:50%;animation-delay:.5s"></div>
+  <h1>Mensaje<br>sorpresa</h1>
+  <p class="hint">Toca para seguir</p>
+</main>
+
+<!-- 2 · Sobre con sello -->
+<section class="scene" id="s2" hidden>
+  <div class="env" id="env">
+    <div class="fl"></div><div class="fr"></div>
+    <button class="seal" id="sello" aria-label="Quitar el sello"><img src="sello.png" alt="Sello de Hello Kitty"></button>
+  </div>
+  <p class="hint">Quita el sello</p>
+</section>
+
+<!-- 3 · Carta -->
+<section class="scene" id="s3" hidden>
+  <article class="papel">
+    <h2>Hi, good night 🌙</h2>
+    <p>Perdón por tanta cosa, jaja. Solo paso a decirte que espero que te haya ido muy bonito hoy. Imagino que estás cansada, así que ojalá descanses y tengas unos lindos sueños después de un día pesado.</p>
+    <p>Espero haberte ayudado y haberte sacado una sonrisa hoy, jaja. Y si alguna vez estás triste, recuerda que hay una persona que buscará la manera de hacerte reír.</p>
+    <p>Nada más, solo decirte que sigas siendo la misma de siempre y que sigas apoyando a tu familia. Sabes que si necesitas algo, me avisas; por ahí ando a veces. Y te dejo un pequeño verso:</p>
+    <div class="verso">
+      <span>Tus ojos claros, como el amanecer,</span>
+      <span>regalan luz al día con solo aparecer;</span>
+      <span>tu sonrisa, pura y dulce como la miel,</span>
+      <span>le quita al día cualquier rastro de hiel.</span>
+      <span class="e">Tu rostro de ángel ilumina tu hogar,</span>
+      <span>y es imposible no sonreír al verte brillar;</span>
+      <span>que esta noche un sueño te venga a abrazar</span>
+      <span>y te deje en la almohada un beso de luna al pasar. ✨</span>
+      <span class="e">Nunca olvides sonreír,</span>
+      <span>con tu sonrisa tan angelical,</span>
+      <span>que de solo imaginarla</span>
+      <span>hasta veo el cielo brillar. 💫</span>
+    </div>
+    <p class="fin">Cuídate mucho, y ojalá podamos salir pronto; me gustaría conocer más de ti. Ah, y por cierto, todavía tengo tu regalo de Navidad, jaja 🎁</p>
+    <div class="firma"><b>TN</b><img src="sello.png" alt="Sello"></div>
+    <p class="pd">P.D.: la canción que suena se llama «Smithereens», de twenty one pilots 🎶</p>
+  </article>
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+const audio = $('audio'), btn = $('btnMusica');
+let etapa = 0;
+
+function sonar(){ audio.play().then(()=>btn.textContent='🎵').catch(()=>{}); }
+btn.onclick = () => { if (audio.paused) { sonar(); } else { audio.pause(); btn.textContent='🔇'; } };
+$('btnCambiar').onclick = () => $('archivo').click();
+$('archivo').onchange = e => {
+  const f = e.target.files[0];
+  if (f) { audio.src = URL.createObjectURL(f); sonar(); }
+};
+
+function pasoCintas(){
+  if (etapa) return; etapa = 1; sonar();
+  $('s1').classList.add('out');
+  setTimeout(() => { $('s1').hidden = true; $('s2').hidden = false; }, 1000);
+}
+$('s1').onclick = pasoCintas;
+$('s1').onkeydown = e => { if (e.key==='Enter' || e.key===' ') pasoCintas(); };
+
+$('sello').onclick = () => {
+  if (etapa !== 1) return; etapa = 2;
+  $('env').classList.add('tear');
+  setTimeout(() => $('env').classList.add('gone'), 1300);
+  setTimeout(() => $('s2').classList.add('out'), 1700);
+  setTimeout(() => { $('s2').hidden = true; $('s3').hidden = false; document.body.style.overflow='auto'; }, 2500);
+};
+</script>
+</body>
+</html>
